@@ -1,23 +1,25 @@
-import React from "react";
+import React, {useState} from "react";
 import { SafeAreaView, View, TextInput, Button, Text, FlatList, StyleSheet } from "react-native";
 
 export default function App() {
-  // Lista de ejemplo (solo visual, estática)
-  const tareas = [
-    { id: "1", titulo: "Tarea 1" },
-    { id: "2", titulo: "Tarea 2" },
-    { id: "3", titulo: "Tarea 3" },
-  ];
+  
+  const [tareas, setTareas] = useState([]); 
+  const [texto, setTexto] = useState("");   
+
+
+  //Parte funcional de mi codigo para añadir mis tareas
+  const añadirTarea = () => {
+    if (texto.trim() === "") return; 
+    setTareas([...tareas, { id: Date.now().toString(), titulo: texto }]);
+    setTexto(""); // limpio mi input
+  };
+
 
   return (
     <SafeAreaView style={styles.container}>
-      {/* Input + Botón */}
       <View style={styles.inputContainer}>
-        <TextInput
-          style={styles.textInput}
-          placeholder="Escribe una tarea..."
-        />
-        <Button title="Añadir" onPress={() => {}} />
+        <TextInput style={styles.textInput} placeholder="Escribe una tarea..." value={texto} onChangeText={setTexto}/>
+        <Button title="Añadir" onPress={añadirTarea} />
       </View>
 
       {/* Lista de tareas */}
@@ -34,6 +36,12 @@ export default function App() {
   );
 }
 
+
+
+
+
+
+
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -45,6 +53,7 @@ const styles = StyleSheet.create({
   inputContainer: {
     flexDirection: "row",
     marginBottom: 20,
+    paddingTop: 35,
     alignItems: "center",
   },
   textInput: {
